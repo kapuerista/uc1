@@ -1,0 +1,7 @@
+x = float(input("informe o primeiro número: "))
+y = float(input( "informe o segundo número: "))
+z = float(input("informe o terceiro número: "))
+w = float(input("informe o quarto número: "))
+montante = (x*1) + (y*2) + (z*3) + (w*4)
+mp = (montante /10)
+print(f"Média ponderada é : {mp}")
