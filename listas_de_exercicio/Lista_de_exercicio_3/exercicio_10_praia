@@ -1,0 +1,54 @@
+"""
+nome da praia
+distancia centro da cidade
+numero médio de veranista da última temporada
+tipo de acesso à praia (0 - acesso não asfaltado; 1 -acesso asfaltado)
+"""
+#entrada
+praias = {}
+continua = 0
+while continua == 0:
+    #receber informações da praia
+    nome_praia = input("Informe o nome da praia: ")
+    distancia_centro = float(input("Informe a distância da praia ao centro da cidade: "))
+    media_veranista = float(input("Informe o número médio de veranista na praia: "))
+    tipo_acesso = float(input("Informe o tipode acesso à praia (0 - acesso não asfaltado; 1 -acesso asfaltado):"))
+    #criar dicionário com o nome da praia como key e lista de dados como Value/Valor
+    praias[nome_praia] = [distancia_centro, media_veranista, tipo_acesso]
+    #Pergunto se deseja continua e cadastrar uma nova praia
+    continua = int(input("\nDeseja cadastrar uma nova praia (0 - sim / 1 - Não): "))
+    print()
+print(praias)
+#processamento
+dados_praia = praias.values()
+nomes_praia = praias.keys()
+numero_praias_15km = 0
+numero_veranistas_praia_nao_asfaltada = 0
+nomes_praia = praias.keys()
+praias_acesso_asfaltado_menos_1000_veranistas = {}
+quantidade_praias_acesso_nao_asfaltado = 0
+medias_veranistas = 0
+
+for nome in nomes_praia:
+    elemento = praias.get(nome)
+    print(elemento)
+
+    distancia_centro = elemento[0]
+    numero_veranista = elemento [1]
+    tipo_acesso = elemento[2]
+
+    if distancia_centro > 15:
+        numero_praias_15km = numero_praias_15km + 1
+    if tipo_acesso == 0:
+        numero_veranistas_praia_nao_asfaltada = numero_veranistas_praia_nao_asfaltada + numero_veranista
+        quantidade_praias_acesso_nao_asfaltado = quantidade_praias_acesso_nao_asfaltado + 1
+# o nome e a distância do centro, em km, de todas as praias de acesso asfaltado que tiveram menos 1000 veranistas
+    if tipo_acesso == 1 and numero_veranista < 1000:
+        praias_acesso_asfaltado_menos_1000_veranistas [nome] = distancia_centro
+        
+if quantidade_praias_acesso_nao_asfaltado > 0:
+    medias_veranistas = numero_veranistas_praia_nao_asfaltada / quantidade_praias_acesso_nao_asfaltado
+#saida
+print( f"Número de praias mais de 15 km do centro: {numero_praias_15km}")
+print( f"Média de veranista de praias com acesso não asfaltado : {medias_veranistas}")
+print( f"Praias com acesso asfaltado e com menos de 1000 veranistas: {praias_acesso_asfaltado_menos_1000_veranistas}")
