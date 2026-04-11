@@ -1,0 +1,10 @@
+"""
+23. Escreva um algoritmo que permita que um comerciante saiba qual é o 
+lucro percentual que ele está obtendo com a venda de mercadorias. Para isto, 
+considere que o lucro recebido corresponde deverá ser calculado a partir da 
+leitura do preço de compra e o preço de venda de uma mercadoria
+"""
+preco_compra = float(input("Informe o preço de compra do produto: "))
+preco_venda = float(input("Informe o preço de venda para o consumidor: "))
+lucro_percentual = ((preco_venda - preco_compra) / preco_compra) * 100
+print(f"O lucro percentual é {lucro_percentual:.2f}%")

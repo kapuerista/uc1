@@ -1,0 +1,12 @@
+"""
+21. Construir um algoritmo que leia três valores e os apresente em ordem 
+crescente
+"""
+valor_1 = float(input("Informe o primeiro valor: "))
+valor_2 = float(input("Informe o segundo valor: "))
+valor_3 = float(input("Informe o terceiro valor: "))
+
+valores = [valor_1, valor_2, valor_3]
+valores.sort()
+
+print("Ordem crescente:", valores)
