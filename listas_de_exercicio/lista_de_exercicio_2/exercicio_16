@@ -16,6 +16,7 @@ Filiação Sindical ((Salário – (INSS+IR)) * 0.5) / 100
 Outros
 Salário Líquido Salário Bruto – (INSS + IR + FILIAÇÃO SINDICAL)
 """
+
 salario_bruto = float(input("Informe o salário bruto: "))
 
 inss = (salario_bruto * 8) / 100
